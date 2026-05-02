@@ -16,53 +16,53 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 32px 16px 36px;
+    padding: 32px 16px 100px;
     overflow-x: hidden;
   }
 
-  .widget {
-    width: 100%;
-    max-width: 390px;
-  }
+  .widget { width: 100%; max-width: 390px; }
 
+  /* ── Header ── */
   .header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     margin-bottom: 20px;
     padding: 0 2px;
     animation: fadeUp 0.5s ease both;
   }
-  .header-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 22px;
-    color: #e8e4dc;
+  .header-left { display: flex; flex-direction: column; gap: 3px; }
+  .header-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: #e8e4dc; }
+  .header-date { font-size: 10px; color: rgba(232,228,220,0.35); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .settings-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: rgba(232,228,220,0.6);
+    font-size: 18px;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+    -webkit-tap-highlight-color: transparent;
   }
-  .header-date {
-    font-size: 10px;
-    color: rgba(232,228,220,0.35);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
+  .settings-btn:active { background: rgba(255,255,255,0.12); }
 
   .hint {
     text-align: center;
     font-size: 9.5px;
-    color: rgba(232,228,220,0.25);
+    color: rgba(232,228,220,0.22);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     margin-bottom: 14px;
-    animation: fadeUp 0.5s 0.05s ease both;
   }
 
-  .clocks {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
+  /* ── Clock cards ── */
+  .clocks { display: flex; flex-direction: column; gap: 3px; }
 
   .clock-card {
-    border-radius: 12px;
+    border-radius: 5px;
     padding: 15px 18px 14px;
     display: flex;
     align-items: center;
@@ -70,22 +70,16 @@
     position: relative;
     overflow: hidden;
     cursor: pointer;
-    animation: fadeUp 0.45s ease both;
     transition: transform 0.12s, filter 0.12s;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    animation: fadeUp 0.4s ease both;
   }
-
+  .clock-card:first-child { border-radius: 14px 14px 5px 5px; }
+  .clock-card:last-child  { border-radius: 5px 5px 14px 14px; }
+  .clock-card:only-child  { border-radius: 14px; }
   .clock-card:active { transform: scale(0.975); filter: brightness(0.88); }
 
-  .clock-card:nth-child(1) { animation-delay: 0.06s; border-radius: 14px 14px 5px 5px; }
-  .clock-card:nth-child(2) { animation-delay: 0.11s; border-radius: 5px; }
-  .clock-card:nth-child(3) { animation-delay: 0.16s; border-radius: 5px; }
-  .clock-card:nth-child(4) { animation-delay: 0.21s; border-radius: 5px; }
-  .clock-card:nth-child(5) { animation-delay: 0.26s; border-radius: 5px; }
-  .clock-card:nth-child(6) { animation-delay: 0.31s; border-radius: 5px 5px 14px 14px; }
-
-  /* Left color bar */
   .clock-card::before {
     content: '';
     position: absolute;
@@ -93,144 +87,335 @@
     width: 4px;
     background: var(--city-color);
   }
-
-  /* Home glow ring */
   .clock-card.home {
     box-shadow: 0 0 0 1.5px var(--city-color), 0 6px 28px -4px var(--city-glow);
   }
   .clock-card.home::before { width: 5px; }
 
   .clock-left { display: flex; flex-direction: column; gap: 5px; }
-
-  .city-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 19px;
-    line-height: 1;
-    color: var(--city-color);
-  }
+  .city-name { font-family: 'DM Serif Display', serif; font-size: 19px; line-height: 1; color: var(--city-color); }
 
   .city-meta {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 9px;
-    color: rgba(232,228,220,0.38);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    flex-wrap: wrap;
+    display: flex; align-items: center; gap: 5px;
+    font-size: 9px; color: rgba(232,228,220,0.38);
+    letter-spacing: 0.1em; text-transform: uppercase; flex-wrap: wrap;
   }
-
-  .day-tag {
-    background: rgba(255,255,255,0.07);
-    border-radius: 3px;
-    padding: 1px 5px;
-  }
-
-  .home-tag {
-    background: var(--city-color);
-    color: #08080f;
-    border-radius: 3px;
-    padding: 1px 6px;
-    font-size: 8px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-  }
-
-  .offset-pill {
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 3px;
-    padding: 1px 5px;
-    color: rgba(232,228,220,0.4);
-  }
+  .day-tag    { background: rgba(255,255,255,0.07); border-radius: 3px; padding: 1px 5px; }
+  .home-tag   { background: var(--city-color); color: #08080f; border-radius: 3px; padding: 1px 6px; font-size: 8px; font-weight: 500; letter-spacing: 0.14em; }
+  .offset-pill { border: 1px solid rgba(255,255,255,0.1); border-radius: 3px; padding: 1px 5px; color: rgba(232,228,220,0.4); }
 
   .clock-right { text-align: right; }
-
   .clock-time {
     font-family: 'DM Mono', monospace;
-    font-size: 30px;
-    font-weight: 300;
+    font-size: 30px; font-weight: 300;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    letter-spacing: -0.03em; line-height: 1;
     color: var(--city-color);
   }
-
   .clock-card.home .clock-time { font-weight: 400; }
+  .clock-ampm { font-size: 10px; color: rgba(232,228,220,0.38); letter-spacing: 0.1em; margin-top: 4px; }
 
-  .clock-ampm {
-    font-size: 10px;
-    color: rgba(232,228,220,0.38);
-    letter-spacing: 0.1em;
-    margin-top: 4px;
+  /* ── Settings panel (slide up) ── */
+  .panel-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 10;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .panel-overlay.open { opacity: 1; pointer-events: all; }
+
+  .panel {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #11111c;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px 20px 0 0;
+    padding: 16px 20px 40px;
+    z-index: 11;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    max-width: 430px;
+    margin: 0 auto;
+  }
+  .panel.open { transform: translateY(0); }
+
+  .panel-handle {
+    width: 36px; height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    margin: 0 auto 18px;
+  }
+
+  .panel-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; color: #e8e4dc;
+    margin-bottom: 16px;
+  }
+
+  /* City list in settings */
+  .settings-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+
+  .settings-row {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .settings-color-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .settings-city-info { flex: 1; }
+  .settings-city-name { font-size: 13px; color: #e8e4dc; }
+  .settings-city-tz   { font-size: 9px; color: rgba(232,228,220,0.35); letter-spacing: 0.08em; margin-top: 2px; }
+
+  .remove-btn {
+    background: rgba(240,107,107,0.12);
+    border: none; border-radius: 6px;
+    color: #f06b6b; font-size: 16px;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .remove-btn:active { background: rgba(240,107,107,0.25); }
+
+  /* Add city section */
+  .add-section { margin-top: 4px; }
+  .add-label { font-size: 10px; color: rgba(232,228,220,0.35); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+
+  .search-box {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: #e8e4dc;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 10px 14px;
+    outline: none;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+  .search-box:focus { border-color: rgba(255,255,255,0.25); }
+  .search-box::placeholder { color: rgba(232,228,220,0.25); }
+
+  .tz-results { display: flex; flex-direction: column; gap: 4px; max-height: 200px; overflow-y: auto; }
+
+  .tz-result-row {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.1s;
+  }
+  .tz-result-row:active { background: rgba(255,255,255,0.1); }
+  .tz-result-name { font-size: 12px; color: #e8e4dc; }
+  .tz-result-tz   { font-size: 9px; color: rgba(232,228,220,0.35); }
+  .tz-add-icon    { color: rgba(232,228,220,0.4); font-size: 18px; }
+
+  .no-results { font-size: 11px; color: rgba(232,228,220,0.3); text-align: center; padding: 14px 0; }
+
+  /* Footer */
+  .footer {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 9px;
+    color: rgba(255,255,255,0.1);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
   }
 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-
   @keyframes homeFlash {
     0%   { box-shadow: 0 0 0 2px var(--city-color), 0 0 40px 8px var(--city-glow); }
     100% { box-shadow: 0 0 0 1.5px var(--city-color), 0 6px 28px -4px var(--city-glow); }
   }
   .clock-card.home { animation: homeFlash 0.55s ease both; }
-
-  .footer {
-    margin-top: 14px;
-    text-align: center;
-    font-size: 9px;
-    color: rgba(255,255,255,0.12);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    animation: fadeUp 0.5s 0.4s ease both;
-  }
 </style>
 </head>
 <body>
+
 <div class="widget">
   <div class="header">
-    <span class="header-title">World Clocks</span>
-    <span class="header-date" id="header-date"></span>
+    <div class="header-left">
+      <span class="header-title">World Clocks</span>
+      <span class="header-date" id="header-date"></span>
+    </div>
+    <div class="settings-btn" id="settings-btn" title="Manage cities">⚙︎</div>
   </div>
   <div class="hint">Tap any city to set as home</div>
   <div class="clocks" id="clocks-container"></div>
-  <div class="footer">Live · updates every second</div>
+  <div class="footer">Live · tap ⚙︎ to manage cities</div>
+</div>
+
+<!-- Settings panel -->
+<div class="panel-overlay" id="overlay"></div>
+<div class="panel" id="panel">
+  <div class="panel-handle"></div>
+  <div class="panel-title">Manage Cities</div>
+
+  <div class="settings-list" id="settings-list"></div>
+
+  <div class="add-section">
+    <div class="add-label">Add a city</div>
+    <input class="search-box" id="search-box" placeholder="Search city or timezone…" autocomplete="off" spellcheck="false">
+    <div class="tz-results" id="tz-results"></div>
+  </div>
 </div>
 
 <script>
-const cities = [
-  { id: 'dallas',  name: 'Dallas',       tz: 'America/Chicago',     country: 'USA',      color: '#f4a74b' },
-  { id: 'seattle', name: 'Seattle',       tz: 'America/Los_Angeles', country: 'USA',      color: '#4ecbb4' },
-  { id: 'london',  name: 'London',        tz: 'Europe/London',       country: 'UK',       color: '#7eb5f0' },
-  { id: 'dubai',   name: 'Dubai',         tz: 'Asia/Dubai',          country: 'UAE',      color: '#d47ede' },
-  { id: 'kl',      name: 'Kuala Lumpur',  tz: 'Asia/Kuala_Lumpur',  country: 'Malaysia', color: '#f06b6b' },
-  { id: 'delhi',   name: 'New Delhi',     tz: 'Asia/Kolkata',        country: 'India',    color: '#a0d96a' },
+// ── Color palette (cycles for new cities) ──
+const COLORS = ['#f4a74b','#4ecbb4','#7eb5f0','#d47ede','#f06b6b','#a0d96a','#f5d76e','#7eb5f0','#ff9eaa','#80cbc4'];
+
+// ── All supported timezones ──
+const ALL_TZ = [
+  { name:'Abu Dhabi',       tz:'Asia/Dubai',             country:'UAE'         },
+  { name:'Accra',           tz:'Africa/Accra',            country:'Ghana'       },
+  { name:'Amsterdam',       tz:'Europe/Amsterdam',        country:'Netherlands' },
+  { name:'Anchorage',       tz:'America/Anchorage',       country:'USA'         },
+  { name:'Athens',          tz:'Europe/Athens',           country:'Greece'      },
+  { name:'Auckland',        tz:'Pacific/Auckland',        country:'NZ'          },
+  { name:'Baghdad',         tz:'Asia/Baghdad',            country:'Iraq'        },
+  { name:'Bangkok',         tz:'Asia/Bangkok',            country:'Thailand'    },
+  { name:'Barcelona',       tz:'Europe/Madrid',           country:'Spain'       },
+  { name:'Beijing',         tz:'Asia/Shanghai',           country:'China'       },
+  { name:'Berlin',          tz:'Europe/Berlin',           country:'Germany'     },
+  { name:'Bogotá',          tz:'America/Bogota',          country:'Colombia'    },
+  { name:'Brussels',        tz:'Europe/Brussels',         country:'Belgium'     },
+  { name:'Buenos Aires',    tz:'America/Argentina/Buenos_Aires', country:'Argentina' },
+  { name:'Cairo',           tz:'Africa/Cairo',            country:'Egypt'       },
+  { name:'Cape Town',       tz:'Africa/Johannesburg',     country:'S. Africa'   },
+  { name:'Casablanca',      tz:'Africa/Casablanca',       country:'Morocco'     },
+  { name:'Chicago',         tz:'America/Chicago',         country:'USA'         },
+  { name:'Dallas',          tz:'America/Chicago',         country:'USA'         },
+  { name:'Denver',          tz:'America/Denver',          country:'USA'         },
+  { name:'Dhaka',           tz:'Asia/Dhaka',              country:'Bangladesh'  },
+  { name:'Dubai',           tz:'Asia/Dubai',              country:'UAE'         },
+  { name:'Dublin',          tz:'Europe/Dublin',           country:'Ireland'     },
+  { name:'Frankfurt',       tz:'Europe/Berlin',           country:'Germany'     },
+  { name:'Helsinki',        tz:'Europe/Helsinki',         country:'Finland'     },
+  { name:'Ho Chi Minh City',tz:'Asia/Ho_Chi_Minh',        country:'Vietnam'     },
+  { name:'Hong Kong',       tz:'Asia/Hong_Kong',          country:'HK'          },
+  { name:'Honolulu',        tz:'Pacific/Honolulu',        country:'USA'         },
+  { name:'Istanbul',        tz:'Europe/Istanbul',         country:'Turkey'      },
+  { name:'Jakarta',         tz:'Asia/Jakarta',            country:'Indonesia'   },
+  { name:'Johannesburg',    tz:'Africa/Johannesburg',     country:'S. Africa'   },
+  { name:'Karachi',         tz:'Asia/Karachi',            country:'Pakistan'    },
+  { name:'Kathmandu',       tz:'Asia/Kathmandu',          country:'Nepal'       },
+  { name:'Kolkata',         tz:'Asia/Kolkata',            country:'India'       },
+  { name:'Kuala Lumpur',    tz:'Asia/Kuala_Lumpur',       country:'Malaysia'    },
+  { name:'Kuwait City',     tz:'Asia/Kuwait',             country:'Kuwait'      },
+  { name:'Lagos',           tz:'Africa/Lagos',            country:'Nigeria'     },
+  { name:'Lahore',          tz:'Asia/Karachi',            country:'Pakistan'    },
+  { name:'Lima',            tz:'America/Lima',            country:'Peru'        },
+  { name:'Lisbon',          tz:'Europe/Lisbon',           country:'Portugal'    },
+  { name:'London',          tz:'Europe/London',           country:'UK'          },
+  { name:'Los Angeles',     tz:'America/Los_Angeles',     country:'USA'         },
+  { name:'Madrid',          tz:'Europe/Madrid',           country:'Spain'       },
+  { name:'Manila',          tz:'Asia/Manila',             country:'Philippines' },
+  { name:'Melbourne',       tz:'Australia/Melbourne',     country:'Australia'   },
+  { name:'Mexico City',     tz:'America/Mexico_City',     country:'Mexico'      },
+  { name:'Miami',           tz:'America/New_York',        country:'USA'         },
+  { name:'Milan',           tz:'Europe/Rome',             country:'Italy'       },
+  { name:'Minsk',           tz:'Europe/Minsk',            country:'Belarus'     },
+  { name:'Montreal',        tz:'America/Toronto',         country:'Canada'      },
+  { name:'Moscow',          tz:'Europe/Moscow',           country:'Russia'      },
+  { name:'Mumbai',          tz:'Asia/Kolkata',            country:'India'       },
+  { name:'Muscat',          tz:'Asia/Muscat',             country:'Oman'        },
+  { name:'Nairobi',         tz:'Africa/Nairobi',          country:'Kenya'       },
+  { name:'New Delhi',       tz:'Asia/Kolkata',            country:'India'       },
+  { name:'New York',        tz:'America/New_York',        country:'USA'         },
+  { name:'Oslo',            tz:'Europe/Oslo',             country:'Norway'      },
+  { name:'Paris',           tz:'Europe/Paris',            country:'France'      },
+  { name:'Perth',           tz:'Australia/Perth',         country:'Australia'   },
+  { name:'Phoenix',         tz:'America/Phoenix',         country:'USA'         },
+  { name:'Prague',          tz:'Europe/Prague',           country:'Czech Rep.'  },
+  { name:'Riyadh',          tz:'Asia/Riyadh',             country:'Saudi Arabia'},
+  { name:'Rome',            tz:'Europe/Rome',             country:'Italy'       },
+  { name:'San Francisco',   tz:'America/Los_Angeles',     country:'USA'         },
+  { name:'Santiago',        tz:'America/Santiago',        country:'Chile'       },
+  { name:'São Paulo',       tz:'America/Sao_Paulo',       country:'Brazil'      },
+  { name:'Seattle',         tz:'America/Los_Angeles',     country:'USA'         },
+  { name:'Seoul',           tz:'Asia/Seoul',              country:'S. Korea'    },
+  { name:'Shanghai',        tz:'Asia/Shanghai',           country:'China'       },
+  { name:'Singapore',       tz:'Asia/Singapore',          country:'Singapore'   },
+  { name:'Stockholm',       tz:'Europe/Stockholm',        country:'Sweden'      },
+  { name:'Sydney',          tz:'Australia/Sydney',        country:'Australia'   },
+  { name:'Taipei',          tz:'Asia/Taipei',             country:'Taiwan'      },
+  { name:'Tehran',          tz:'Asia/Tehran',             country:'Iran'        },
+  { name:'Tel Aviv',        tz:'Asia/Jerusalem',          country:'Israel'      },
+  { name:'Tokyo',           tz:'Asia/Tokyo',              country:'Japan'       },
+  { name:'Toronto',         tz:'America/Toronto',         country:'Canada'      },
+  { name:'Vancouver',       tz:'America/Vancouver',       country:'Canada'      },
+  { name:'Vienna',          tz:'Europe/Vienna',           country:'Austria'     },
+  { name:'Warsaw',          tz:'Europe/Warsaw',           country:'Poland'      },
+  { name:'Washington DC',   tz:'America/New_York',        country:'USA'         },
+  { name:'Zurich',          tz:'Europe/Zurich',           country:'Switzerland' },
 ];
 
-let homeId = 'dallas';
+// ── State ──
+const STORAGE_KEY = 'worldclock_v2';
 
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  return {
+    homeId: 'dallas',
+    cities: [
+      { id:'dallas',  name:'Dallas',       tz:'America/Chicago',     country:'USA',      color:'#f4a74b' },
+      { id:'seattle', name:'Seattle',       tz:'America/Los_Angeles', country:'USA',      color:'#4ecbb4' },
+      { id:'london',  name:'London',        tz:'Europe/London',       country:'UK',       color:'#7eb5f0' },
+      { id:'dubai',   name:'Dubai',         tz:'Asia/Dubai',          country:'UAE',      color:'#d47ede' },
+      { id:'kl',      name:'Kuala Lumpur',  tz:'Asia/Kuala_Lumpur',  country:'Malaysia', color:'#f06b6b' },
+      { id:'delhi',   name:'New Delhi',     tz:'Asia/Kolkata',        country:'India',    color:'#a0d96a' },
+    ]
+  };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ homeId, cities })); } catch(e) {}
+}
+
+let { homeId, cities } = loadState();
+
+// ── Helpers ──
 function hexGlow(hex, a) {
-  const r = parseInt(hex.slice(1,3),16);
-  const g = parseInt(hex.slice(3,5),16);
-  const b = parseInt(hex.slice(5,7),16);
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
   return `rgba(${r},${g},${b},${a})`;
 }
-
 function getOffset(tz) {
-  const parts = new Intl.DateTimeFormat('en', { timeZone: tz, timeZoneName: 'shortOffset' }).formatToParts(new Date());
-  return (parts.find(p => p.type === 'timeZoneName')?.value || '').replace('GMT','') || 'UTC';
+  const parts = new Intl.DateTimeFormat('en',{timeZone:tz,timeZoneName:'shortOffset'}).formatToParts(new Date());
+  return (parts.find(p=>p.type==='timeZoneName')?.value||'').replace('GMT','') || 'UTC';
 }
-
 function getTimeParts(tz) {
-  const now = new Date();
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: tz, hour: 'numeric', minute: '2-digit',
-    hour12: true, weekday: 'short', day: 'numeric'
-  }).formatToParts(now);
-  const get = t => parts.find(p => p.type === t)?.value || '';
-  return { hour: get('hour'), minute: get('minute'), ampm: get('dayPeriod'), weekday: get('weekday'), day: get('day') };
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true,weekday:'short',day:'numeric'}).formatToParts(new Date());
+  const get = t => parts.find(p=>p.type===t)?.value||'';
+  return { hour:get('hour'), minute:get('minute'), ampm:get('dayPeriod'), weekday:get('weekday'), day:get('day') };
+}
+function nextColor() {
+  const used = cities.map(c=>c.color);
+  return COLORS.find(c=>!used.includes(c)) || COLORS[cities.length % COLORS.length];
+}
+function makeId(name) {
+  return name.toLowerCase().replace(/\s+/g,'-') + '-' + Date.now();
 }
 
+// ── Clock rendering ──
 function buildCard(city) {
   const isHome = city.id === homeId;
   const div = document.createElement('div');
@@ -239,31 +424,26 @@ function buildCard(city) {
   div.style.setProperty('--city-color', city.color);
   div.style.setProperty('--city-glow', hexGlow(city.color, 0.3));
   div.style.background = hexGlow(city.color, isHome ? 0.11 : 0.06);
-
-  div.addEventListener('click', () => { if (city.id !== homeId) { homeId = city.id; rebuildAll(); } });
-
+  div.addEventListener('click', () => { if (city.id !== homeId) { homeId = city.id; saveState(); rebuildClocks(); } });
   const t = getTimeParts(city.tz);
-  const offset = getOffset(city.tz);
-
   div.innerHTML = `
     <div class="clock-left">
       <div class="city-name">${city.name}</div>
       <div class="city-meta">
         <span>${city.country}</span>
-        <span class="offset-pill" id="off-${city.id}">${offset}</span>
+        <span class="offset-pill">${getOffset(city.tz)}</span>
         <span class="day-tag" id="day-${city.id}">${t.weekday} ${t.day}</span>
-        ${isHome ? `<span class="home-tag">HOME</span>` : ''}
+
       </div>
     </div>
     <div class="clock-right">
       <div class="clock-time" id="time-${city.id}">${t.hour}:${t.minute}</div>
       <div class="clock-ampm" id="ampm-${city.id}">${t.ampm}</div>
-    </div>
-  `;
+    </div>`;
   return div;
 }
 
-function rebuildAll() {
+function rebuildClocks() {
   const container = document.getElementById('clocks-container');
   container.innerHTML = '';
   cities.forEach(c => container.appendChild(buildCard(c)));
@@ -271,8 +451,9 @@ function rebuildAll() {
 }
 
 function updateHeader() {
-  const hc = cities.find(c => c.id === homeId);
-  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: hc.tz, weekday: 'long', month: 'long', day: 'numeric' });
+  const hc = cities.find(c=>c.id===homeId) || cities[0];
+  if (!hc) return;
+  const fmt = new Intl.DateTimeFormat('en-US',{timeZone:hc.tz,weekday:'long',month:'long',day:'numeric'});
   const el = document.getElementById('header-date');
   if (el) el.textContent = fmt.format(new Date());
 }
@@ -281,16 +462,103 @@ function updateAll() {
   updateHeader();
   cities.forEach(city => {
     const t = getTimeParts(city.tz);
-    const te = document.getElementById('time-' + city.id);
-    const ae = document.getElementById('ampm-' + city.id);
-    const de = document.getElementById('day-'  + city.id);
-    if (te) te.textContent = t.hour + ':' + t.minute;
+    const te = document.getElementById('time-'+city.id);
+    const ae = document.getElementById('ampm-'+city.id);
+    const de = document.getElementById('day-'+city.id);
+    if (te) te.textContent = t.hour+':'+t.minute;
     if (ae) ae.textContent = t.ampm;
-    if (de) de.textContent = t.weekday + ' ' + t.day;
+    if (de) de.textContent = t.weekday+' '+t.day;
   });
 }
 
-rebuildAll();
+// ── Settings panel ──
+function openPanel() {
+  renderSettingsList();
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('search-box').value = '';
+  document.getElementById('tz-results').innerHTML = '';
+}
+
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function renderSettingsList() {
+  const list = document.getElementById('settings-list');
+  list.innerHTML = '';
+  cities.forEach(city => {
+    const row = document.createElement('div');
+    row.className = 'settings-row';
+    row.innerHTML = `
+      <div class="settings-color-dot" style="background:${city.color}"></div>
+      <div class="settings-city-info">
+        <div class="settings-city-name">${city.name}</div>
+        <div class="settings-city-tz">${city.tz}</div>
+      </div>
+      <button class="remove-btn" data-id="${city.id}" title="Remove">−</button>`;
+    list.appendChild(row);
+  });
+
+  list.querySelectorAll('.remove-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if (cities.length <= 1) return;
+      cities = cities.filter(c => c.id !== id);
+      if (homeId === id) homeId = cities[0].id;
+      saveState();
+      rebuildClocks();
+      renderSettingsList();
+    });
+  });
+}
+
+// ── Search ──
+function renderResults(query) {
+  const box = document.getElementById('tz-results');
+  if (!query.trim()) { box.innerHTML = ''; return; }
+  const q = query.toLowerCase();
+  const existing = new Set(cities.map(c => c.name));
+  const results = ALL_TZ.filter(t =>
+    (t.name.toLowerCase().includes(q) || t.country.toLowerCase().includes(q) || t.tz.toLowerCase().includes(q))
+    && !existing.has(t.name)
+  ).slice(0, 8);
+
+  if (!results.length) {
+    box.innerHTML = '<div class="no-results">No results found</div>';
+    return;
+  }
+
+  box.innerHTML = '';
+  results.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'tz-result-row';
+    row.innerHTML = `
+      <div>
+        <div class="tz-result-name">${r.name} <span style="color:rgba(232,228,220,0.35);font-size:9px">${r.country}</span></div>
+        <div class="tz-result-tz">${r.tz}</div>
+      </div>
+      <span class="tz-add-icon">+</span>`;
+    row.addEventListener('click', () => {
+      cities.push({ id: makeId(r.name), name: r.name, tz: r.tz, country: r.country, color: nextColor() });
+      saveState();
+      rebuildClocks();
+      renderSettingsList();
+      document.getElementById('search-box').value = '';
+      box.innerHTML = '';
+    });
+    box.appendChild(row);
+  });
+}
+
+// ── Events ──
+document.getElementById('settings-btn').addEventListener('click', openPanel);
+document.getElementById('overlay').addEventListener('click', closePanel);
+document.getElementById('search-box').addEventListener('input', e => renderResults(e.target.value));
+
+// ── Init ──
+rebuildClocks();
 setInterval(updateAll, 1000);
 </script>
 </body>
